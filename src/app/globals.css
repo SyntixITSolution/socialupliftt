@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    background-color: #efeee9;
+    background-image:
+      radial-gradient(at 15% 10%, rgba(255, 255, 255, 0.6) 0px, transparent 50%),
+      radial-gradient(at 85% 25%, rgba(214, 211, 204, 0.55) 0px, transparent 50%);
+    color: #111111;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 250ms ease,
+      color 250ms ease;
+    -ms-overflow-style: none;
+  }
+
+  html.dark body {
+    background-color: #000000;
+    background-image: none;
+    color: #fafafa;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #71717a;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #d4d4d8;
+    color: #09090b;
+  }
+
+  .dark ::selection {
+    background: #fafafa;
+    color: #000000;
+  }
+}
+
+/* Obsidian & Monochrome Silver Glass Surfaces */
+@layer components {
+  .biz-card {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    box-shadow:
+      0 8px 28px rgba(17, 17, 17, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .biz-card {
+    background: rgba(18, 18, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .biz-surface {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    box-shadow:
+      0 16px 40px rgba(17, 17, 17, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .biz-surface {
+    background: rgba(16, 16, 18, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
