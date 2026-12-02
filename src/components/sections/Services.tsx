@@ -49,8 +49,10 @@ export function Services({ limit, showHeader = true }: ServicesProps) {
         )}
 
         <div
-          className={`grid grid-cols-2 gap-3 sm:gap-5 ${
-            limit ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          className={`grid gap-3 sm:gap-5 ${
+            limit
+              ? "grid-cols-2 lg:grid-cols-4"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           } ${showHeader ? "mt-8 sm:mt-10" : ""}`}
         >
           {items.map((service, index) => {
@@ -59,7 +61,6 @@ export function Services({ limit, showHeader = true }: ServicesProps) {
               <Reveal
                 key={service.id}
                 delayMs={index * 40}
-                className={!limit && index === items.length - 1 && items.length % 2 === 1 ? "col-span-2 lg:col-span-1" : ""}
               >
                 <article className="biz-card group relative flex h-full flex-col overflow-hidden rounded-xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-900/25 dark:hover:border-white/30 dark:hover:shadow-[0_16px_44px_rgba(255,255,255,0.06)] sm:rounded-2xl sm:p-5">
                   <div className="flex items-center justify-between">

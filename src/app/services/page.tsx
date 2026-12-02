@@ -54,7 +54,7 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-6 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-6 lg:grid-cols-4">
             {processSteps.map((item, idx) => (
               <Reveal key={item.step} delayMs={idx * 60} className="relative">
                 <article className="biz-card flex h-full flex-col rounded-xl p-4 sm:rounded-2xl sm:p-6">

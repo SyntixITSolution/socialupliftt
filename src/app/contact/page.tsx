@@ -53,11 +53,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-900/10 bg-zinc-900/5 text-zinc-900 dark:border-white/15 dark:bg-white/10 dark:text-white sm:h-12 sm:w-12">
                         <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="w-full min-w-0">
                         <h2 className="text-xs font-bold text-zinc-950 dark:text-white sm:text-base">
                           {item.title}
                         </h2>
-                        <p className="break-words text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
+                        <p className="break-all text-xs text-zinc-600 dark:text-zinc-400 sm:break-words sm:text-sm">
                           {item.value}
                         </p>
                       </div>
